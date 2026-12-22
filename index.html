@@ -25,9 +25,9 @@ const urls={original:"https://otoawai.ohlucinda.com/original.html",continuous:"h
 const frame=document.getElementById('stage');
 const buttons={original:document.getElementById('original'),continuous:document.getElementById('continuous')};
 let current='continuous';
-function select(mode){if(mode===current)return;current=mode;frame.src=urls[mode];for(const key of Object.keys(buttons))buttons[key].setAttribute('aria-pressed',String(key===mode));}
+function select(mode){current=mode;frame.src=urls[mode]+'?restart='+Date.now();for(const key of Object.keys(buttons))buttons[key].setAttribute('aria-pressed',String(key===mode));}
 buttons.original.addEventListener('click',()=>select('original'));
 buttons.continuous.addEventListener('click',()=>select('continuous'));
-frame.src=urls[current];
+frame.src=urls[current]+'?restart='+Date.now();
 </script>
 </body></html>
